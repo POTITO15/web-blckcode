@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Presidentes de Bolivia (1825 – Actualidad)</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <style>
+    /* Encabezado tricolor (rojo-amarillo-verde) */
+    .bandera {
+      background: linear-gradient(90deg, #d52b1e 0 33.333%, #ffd700 33.333% 66.666%, #007a3d 66.666% 100%);
+    }
+    .linea-bandera { height: 6px; background: linear-gradient(90deg,#d52b1e,#ffd700,#007a3d); }
+    /* Mejoras de accesibilidad/estética */
+    .card:hover { transform: translateY(-2px); }
+  </style>
+  <script>
+    /**
+     * Dataset principal (1825–1920) — con imágenes provistas por ti
+     * y correcciones de URLs rotas.
+     */
+    const base_1825_1920 = [
+      { nombre:"Simón Bolívar", nombreCompleto:"Simón José Antonio de la Santísima Trinidad Bolívar y Palacios", periodo:"1825 (designado, no ejerció)", nacimiento:"24 de julio de 1783", fallecimiento:"17 de diciembre de 1830", partido:"N/A", descripcion:"Libertador de Bolivia y varios países sudamericanos. Designado presidente en 1825, pero no ejerció el cargo. Figura fundamental en la independencia boliviana.", logros:["Fundador de Bolivia.","Líder de la independencia americana.","Inspirador de la primera constitución boliviana."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Sim%C3%B3n_Bol%C3%ADvar_2.jpg/250px-Sim%C3%B3n_Bol%C3%ADvar_2.jpg" },
+      { nombre:"Antonio José de Sucre", nombreCompleto:"Antonio José de Sucre y Alcalá", periodo:"1825 – 1828", nacimiento:"3 de febrero de 1795", fallecimiento:"4 de junio de 1830", partido:"N/A", descripcion:"Primer presidente constitucional de Bolivia y prócer de la independencia. Consolidó la soberanía boliviana tras la independencia.", logros:["Fundador de la ciudad de Sucre.","Consolidación de la independencia.","Impulsor de la organización estatal."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/02_-_Antonio_Jos%C3%A9_de_Sucre_%28CROPPED%29.png/120px-02_-_Antonio_Jos%C3%A9_de_Sucre_%28CROPPED%29.png" },
+      { nombre:"José María Pérez de Urdininea", nombreCompleto:"José María Pérez de Urdininea y Farías", periodo:"1828 (interino)", nacimiento:"28 de noviembre de 1784", fallecimiento:"3 de diciembre de 1865", partido:"N/A", descripcion:"Militar y presidente interino en tiempos de gran inestabilidad política. Participó activamente en la independencia.", logros:["Gobierno de transición.","Participante en guerras de independencia.","Apoyo a la formación del estado."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/03_-_Jos%C3%A9_Mar%C3%ADa_P%C3%A9rez_de_Urdininea_%28CROPPED%29.png/120px-03_-_Jos%C3%A9_Mar%C3%ADa_P%C3%A9rez_de_Urdininea_%28CROPPED%29.png" },
+      { nombre:"Andrés de Santa Cruz", nombreCompleto:"Andrés de Santa Cruz y Calahumana", periodo:"1829 – 1839", nacimiento:"30 de noviembre de 1792", fallecimiento:"25 de septiembre de 1865", partido:"N/A", descripcion:"Militar y estadista que presidió Bolivia y la Confederación Perú-Boliviana. Modernizó el país con reformas en educación y administración.", logros:["Creación de la Confederación Perú-Boliviana.","Reformas educativas y militares.","Fortalecimiento institucional."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/06_-_Andr%C3%A9s_de_Santa_Cruz_%28CROPPED%29.png/120px-06_-_Andr%C3%A9s_de_Santa_Cruz_%28CROPPED%29.png" },
+      { nombre:"José Miguel de Velasco", nombreCompleto:"José Miguel de Velasco Franco", periodo:"1828, 1829, 1839–1841, 1848 (cuatro veces)", nacimiento:"22 de noviembre de 1795", fallecimiento:"13 de marzo de 1859", partido:"N/A", descripcion:"Militar que ejerció la presidencia en varias ocasiones. Conocido por estabilizar el país en períodos difíciles.", logros:["Múltiples gobiernos interinos y constitucionales.","Promotor de la pacificación interna.","Fortaleció la organización del estado."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/04c_-_Jos%C3%A9_Miguel_de_Velasco_%28CROPPED%29.png/250px-04c_-_Jos%C3%A9_Miguel_de_Velasco_%28CROPPED%29.png" },
+      { nombre:"Pedro Blanco Soto", nombreCompleto:"Pedro Blanco Soto", periodo:"1828 – 1829 (6 días)", nacimiento:"1795", fallecimiento:"1 de enero de 1829", partido:"N/A", descripcion:"Militar y presidente por solo seis días antes de ser asesinado durante un golpe de estado.", logros:["Intentó gobernar en época de crisis.","Víctima de la inestabilidad política."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Pedro_Blanco_Soto.jpg/120px-Pedro_Blanco_Soto.jpg" },
+      { nombre:"José Ramón de Loayza", nombreCompleto:"José Ramón de Loayza", periodo:"1828 (interino)", nacimiento:"N/D", fallecimiento:"N/D", partido:"N/A", descripcion:"Presidente interino durante un corto período en un contexto de crisis política.", logros:["Mantuvo la presidencia durante un breve lapso.","Actuó en medio de la inestabilidad política."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Loazya.jpg/250px-Loazya.jpg" },
+      { nombre:"Sebastián Ágreda", nombreCompleto:"Sebastián Ágreda", periodo:"1841 (interino)", nacimiento:"1795", fallecimiento:"1875", partido:"N/A", descripcion:"Militar y presidente interino tras un golpe de estado, mantuvo la estabilidad militar durante su breve mandato.", logros:["Lideró un golpe militar exitoso.","Sostuvo la estabilidad política momentánea."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/07_-_Sebasti%C3%A1n_%C3%81greda_%28CROPPED%29.png/250px-07_-_Sebasti%C3%A1n_%C3%81greda_%28CROPPED%29.png" },
+      { nombre:"Mariano Enrique Calvo", nombreCompleto:"Mariano Enrique Calvo", periodo:"1841 (provisional)", nacimiento:"1782", fallecimiento:"1842", partido:"N/A", descripcion:"Jurista y político, presidente provisional en un momento de crisis, promovió el orden y la legalidad.", logros:["Gobernó provisionalmente.","Impulsó la legalidad y la estabilidad."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Mariano_Calvo.jpg/120px-Mariano_Calvo.jpg" },
+      { nombre:"José Ballivián", nombreCompleto:"José Ballivián", periodo:"1841 – 1847", nacimiento:"5 de abril de 1805", fallecimiento:"17 de febrero de 1852", partido:"N/A", descripcion:"Militar y político, lideró Bolivia y ganó la Batalla de Ingavi, asegurando la soberanía nacional.", logros:["Victoria en la Batalla de Ingavi.","Fortaleció la defensa nacional.","Promovió el desarrollo económico."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Jos%C3%A9_Ballivi%C3%A1n.jpg/120px-Jos%C3%A9_Ballivi%C3%A1n.jpg" },
+      { nombre:"Eusebio Guilarte", nombreCompleto:"Eusebio Guilarte", periodo:"1847 (interino)", nacimiento:"1805", fallecimiento:"1849", partido:"N/A", descripcion:"Militar y presidente interino tras la renuncia de Ballivián. Mandato corto y difícil.", logros:["Intento de estabilizar el gobierno.","Enfrentó desafíos políticos internos."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Eusebio_Guilarte_Vera_-_bolivianischer_Pr%C3%A4sident.jpg/120px-Eusebio_Guilarte_Vera_-_bolivianischer_Pr%C3%A4sident.jpg" },
+      { nombre:"Manuel Isidoro Belzu", nombreCompleto:"Manuel Isidoro Belzu", periodo:"1848 – 1855", nacimiento:"4 de abril de 1808", fallecimiento:"27 de marzo de 1865", partido:"N/A", descripcion:"Presidente populista, defensor de las clases bajas y de carácter autoritario.", logros:["Políticas sociales a favor de los pobres.","Fortaleció el poder presidencial.","Luchó contra élites conservadoras."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/ManuelIsidoroBelzu.jpg/120px-ManuelIsidoroBelzu.jpg" },
+      { nombre:"Jorge Córdova", nombreCompleto:"Jorge Córdova", periodo:"1855 – 1857", nacimiento:"23 de noviembre de 1822", fallecimiento:"24 de diciembre de 1861", partido:"N/A", descripcion:"Militar y político, yerno de Belzu. Depuesto por golpe de Estado.", logros:["Continuó políticas de Belzu.","Su gobierno terminó con un golpe militar."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Jorge-cordova.jpg/120px-Jorge-cordova.jpg" },
+      { nombre:"José María Linares", nombreCompleto:"José María Linares Lizarazu", periodo:"1857 – 1861", nacimiento:"14 de junio de 1808", fallecimiento:"14 de febrero de 1861", partido:"N/A", descripcion:"Promovió reformas liberales y modernización; derrocado antes de completar su mandato.", logros:["Reformas liberales.","Fomento a educación e infraestructura.","Derrocado por la oposición."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Jos%C3%A9_Mar%C3%ADa_Linares.jpg/120px-Jos%C3%A9_Mar%C3%ADa_Linares.jpg" },
+      { nombre:"José María de Achá", nombreCompleto:"José María de Achá Valiente", periodo:"1861 – 1864", nacimiento:"14 de marzo de 1810", fallecimiento:"30 de enero de 1884", partido:"N/A", descripcion:"Gobierno con represión política y conflictos internos; derrocado por un golpe.", logros:["Control de rebeliones internas.","Fortalecimiento del ejército nacional."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/JoseMariaAcha.jpg/120px-JoseMariaAcha.jpg" },
+      { nombre:"Mariano Melgarejo", nombreCompleto:"Mariano Melgarejo", periodo:"1864 – 1871", nacimiento:"13 de diciembre de 1820", fallecimiento:"23 de noviembre de 1871", partido:"N/A", descripcion:"Dictadura autoritaria con abusos y concesiones territoriales.", logros:["Régimen autoritario.","Concesiones territoriales.","Conflictos sociales."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/MarianoMelgarejo.jpg/120px-MarianoMelgarejo.jpg" },
+      { nombre:"Agustín Morales", nombreCompleto:"Agustín Morales", periodo:"1871 – 1872", nacimiento:"29 de noviembre de 1808", fallecimiento:"27 de noviembre de 1872", partido:"N/A", descripcion:"Derrocó a Melgarejo; gobierno breve que terminó con su asesinato.", logros:["Intentó restaurar el orden.","Gobierno breve y turbulento."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/AGUST_N_MORALES_HERN_NDEZ.jpg/120px-AGUST_N_MORALES_HERN_NDEZ.jpg" },
+      { nombre:"Tomás Frías Ametller", nombreCompleto:"Tomás Frías Ametller", periodo:"1872–1873 y 1874–1876", nacimiento:"21 de enero de 1804", fallecimiento:"10 de diciembre de 1884", partido:"N/A", descripcion:"Jurista honesto, dos veces presidente; defensor de la legalidad.", logros:["Estabilidad institucional.","Respeto a la Constitución."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Tom%C3%A1s_Fr%C3%ADas.jpg/120px-Tom%C3%A1s_Fr%C3%ADas.jpg" },
+      { nombre:"Adolfo Ballivián", nombreCompleto:"Adolfo Ballivián", periodo:"1873 – 1874", nacimiento:"15 de noviembre de 1831", fallecimiento:"14 de febrero de 1874", partido:"N/A", descripcion:"Presidencia corta por enfermedad; mantuvo la calma política.", logros:["Estabilidad política.","Gestión de problemas económicos."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/ADOLFO_BALLIVI_N_COLL.jpg/120px-ADOLFO_BALLIVI_N_COLL.jpg" },
+      { nombre:"Hilarión Daza", nombreCompleto:"Hilarión Daza Groselle", periodo:"1876 – 1879", nacimiento:"26 de julio de 1840", fallecimiento:"25 de enero de 1894", partido:"N/A", descripcion:"Gobierno autoritario; derrocado durante la Guerra del Pacífico.", logros:["Participación en la Guerra del Pacífico.","Gobierno controvertido."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/HILARI%C3%93N_DAZA_GROSELLE.jpg/120px-HILARI%C3%93N_DAZA_GROSELLE.jpg" },
+      { nombre:"Narciso Campero", nombreCompleto:"Narciso Campero Leyes", periodo:"1880 – 1884", nacimiento:"24 de noviembre de 1813", fallecimiento:"1896", partido:"N/A", descripcion:"Presidente de posguerra; impulsó la reconstrucción nacional.", logros:["Reconstrucción tras la guerra.","Fortalecimiento administrativo."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/NARCISO_CAMPERO_LEYES.jpg/120px-NARCISO_CAMPERO_LEYES.jpg" },
+      { nombre:"Gregorio Pacheco", nombreCompleto:"Gregorio Pacheco Leyes", periodo:"1884 – 1888", nacimiento:"24 de noviembre de 1823", fallecimiento:"23 de abril de 1899", partido:"N/A", descripcion:"Empresario modernizador, promovió obras públicas.", logros:["Modernización económica.","Infraestructura."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/GREGORIO_PACHECO_LEYES.jpg/120px-GREGORIO_PACHECO_LEYES.jpg" },
+      { nombre:"Aniceto Arce", nombreCompleto:"Aniceto Arce Ruiz", periodo:"1888 – 1892", nacimiento:"15 de abril de 1824", fallecimiento:"14 de agosto de 1906", partido:"Conservador", descripcion:"Promovió ferrocarriles e integración económica exterior.", logros:["Impulso ferroviario.","Desarrollo de la minería."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Aniceto_Arce.jpg/120px-Aniceto_Arce.jpg" },
+      { nombre:"Mariano Baptista", nombreCompleto:"Mariano Baptista Caserta", periodo:"1892 – 1896", nacimiento:"18 de junio de 1832", fallecimiento:"19 de mayo de 1907", partido:"Conservador", descripcion:"Diplomático que fortaleció relaciones internacionales y educación.", logros:["Mejoras en educación.","Fortalecimiento diplomático."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Mariano_Baptista_Caserta.jpg/120px-Mariano_Baptista_Caserta.jpg" },
+      { nombre:"Severo Fernández Alonso", nombreCompleto:"Severo Fernández Alonso", periodo:"1896 – 1899", nacimiento:"11 de enero de 1857", fallecimiento:"28 de diciembre de 1927", partido:"Conservador", descripcion:"Gobierno conservador; cayó con la Revolución Federal.", logros:["Administración conservadora.","Derrocado en 1899."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/SEVERO_FERN%C3%81NDEZ_ALONSO_CABALLERO.jpg/120px-SEVERO_FERN%C3%81NDEZ_ALONSO_CABALLERO.jpg" },
+      { nombre:"José Manuel Pando", nombreCompleto:"José Manuel Pando", periodo:"1899 – 1904", nacimiento:"27 de diciembre de 1848", fallecimiento:"8 de junio de 1917", partido:"Liberal", descripcion:"Líder de la Revolución Federal; modernizó la administración.", logros:["Fin de la guerra civil.","Modernización administrativa."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/25_-_Jos%C3%A9_Manuel_Pando_%28CROPPED%29.png/250px-25_-_Jos%C3%A9_Manuel_Pando_%28CROPPED%29.png" },
+      { nombre:"Ismael Montes", nombreCompleto:"Ismael Montes Gamboa", periodo:"1904 – 1909 y 1913 – 1917", nacimiento:"20 de junio de 1861", fallecimiento:"16 de noviembre de 1933", partido:"Liberal", descripcion:"Dos veces presidente; impulsó modernización y educación.", logros:["Modernización del país.","Impulso a educación e infraestructura."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/26_-_Ismael_Montes_%28CROPPED%29.png/250px-26_-_Ismael_Montes_%28CROPPED%29.png" },
+      { nombre:"Eliodoro Villazón", nombreCompleto:"Eliodoro Villazón Montaño", periodo:"1909 – 1913", nacimiento:"22 de julio de 1848", fallecimiento:"12 de diciembre de 1939", partido:"Liberal", descripcion:"Abogado y político; promovió estabilidad económica y progreso social.", logros:["Estabilidad económica.","Desarrollo social."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Eliodoro_Villaz%C3%B3n_con_banda_presidencial.jpg/120px-Eliodoro_Villaz%C3%B3n_con_banda_presidencial.jpg" },
+      { nombre:"José Gutiérrez Guerra", nombreCompleto:"José Gutiérrez Guerra", periodo:"1917 – 1920", nacimiento:"21 de diciembre de 1869", fallecimiento:"21 de octubre de 1929", partido:"Liberal", descripcion:"Enfrentó crisis sociales y económicas; depuesto por golpe.", logros:["Gestión de crisis sociales.","Mejoras en infraestructura."], imagen:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Jos%C3%A9_Guti%C3%A9rrez_Guerra._Bazoberri%2C_Luis_%28Photo%29._c._1916%2C_C%C3%ADrculo_Militar%2C_La_Paz.png/120px-Jos%C3%A9_Guti%C3%A9rrez_Guerra._Bazoberri%2C_Luis_%28Photo%29._c._1916%2C_C%C3%ADrculo_Militar%2C_La_Paz.png" }
+    ];
+
+    /**
+     * Dataset ampliado (1920–2025). Imágenes no provistas => se usa placeholder.
+     * Biografías breves (2–4 líneas) para mantener rendimiento.
+     */
+    const extra_1920_2025 = [
+      { nombre:"Bautista Saavedra", periodo:"1921 – 1925", partido:"Republicano", descripcion:"Líder republicano; impulsó reformas sociales y consolidó el Estado posliberal. Su gobierno enfrentó conflictos laborales y oposición política.", logros:["Reformas sociales iniciales","Reorganización administrativa"] },
+      { nombre:"Hernando Siles Reyes", periodo:"1926 – 1930", partido:"Republicano Socialista", descripcion:"Buscó modernización económica; su intento de reelegirse provocó crisis política. Finalizó con su renuncia.", logros:["Obras públicas","Política económica modernizadora"] },
+      { nombre:"Carlos Blanco Galindo", periodo:"1930 – 1931 (interino)", partido:"Militar", descripcion:"Gobierno de transición tras la renuncia de Siles; convocó a elecciones.", logros:["Convocatoria a elecciones","Estabilidad transitoria"] },
+      { nombre:"Daniel Salamanca", periodo:"1931 – 1934", partido:"Republicano Genuino", descripcion:"Presidió durante el inicio de la Guerra del Chaco; destituido por militares.", logros:["Conducción en Guerra del Chaco","Reformas militares"] },
+      { nombre:"José Luis Tejada Sorzano", periodo:"1934 – 1936", partido:"Liberal", descripcion:"Asumió en plena Guerra del Chaco; enfrentó crisis económica y social, derrocado por junta militar.", logros:["Medidas de emergencia","Negociaciones de paz"] },
+      { nombre:"David Toro", periodo:"1936 – 1937", partido:"Militar (Socialismo Militar)", descripcion:"Impulsó políticas nacionalistas y laborales; antecedente de YPFB.", logros:["Nacionalismo estatal","Derechos laborales"] },
+      { nombre:"Germán Busch", periodo:"1937 – 1939", partido:"Militar (Socialismo Militar)", descripcion:"Radicalizó el nacionalismo; promulgó el Código del Trabajo y consolidó YPFB; murió en 1939.", logros:["Código del Trabajo","Fortalecimiento de YPFB"] },
+      { nombre:"Carlos Quintanilla", periodo:"1939 – 1940 (interino)", partido:"Militar", descripcion:"Transición tras la muerte de Busch; convocó elecciones.", logros:["Transición institucional"] },
+      { nombre:"Enrique Peñaranda", periodo:"1940 – 1943", partido:"Concordancia", descripcion:"Gobernó en la Segunda Guerra Mundial; mantuvo alianzas con EE. UU.; derrocado por el MNR y militares jóvenes.", logros:["Alianza internacional","Programa de obras"] },
+      { nombre:"Gualberto Villarroel", periodo:"1943 – 1946", partido:"MNR y militares", descripcion:"Agenda social y laboral; su gobierno terminó violentamente en 1946.", logros:["Reconocimiento de derechos indígenas","Reformas laborales"] },
+      { nombre:"Tomás Monje", periodo:"1946 – 1947 (interino)", partido:"Independiente", descripcion:"Restauró el orden tras la caída de Villarroel y llamó a elecciones.", logros:["Restablecimiento institucional"] },
+      { nombre:"Enrique Hertzog", periodo:"1947 – 1949", partido:"PURS", descripcion:"Enfrentó convulsión social y crisis económica; renunció.", logros:["Intentos de estabilización"] },
+      { nombre:"Mamani (designación interina)", periodo:"1949 (interino)", partido:"N/A", descripcion:"Interinato breve durante crisis (nota: algunos listados omiten este paso).", logros:["Continuidad administrativa"], oculto:true },
+      { nombre:"Mamerto Urriolagoitía", periodo:"1949 – 1951", partido:"PURS", descripcion:"Clausuró el proceso electoral con el ‘Mamertazo’; allanó el camino a la Revolución de 1952.", logros:["Control del orden público"] },
+      { nombre:"Hugo Ballivián", periodo:"1951 – 1952 (junta)", partido:"Militar", descripcion:"Encabezó la junta previa a la Revolución Nacional del MNR.", logros:["Gobierno de facto transitorio"] },
+      { nombre:"Víctor Paz Estenssoro", periodo:"1952 – 1956, 1960 – 1964, 1985 – 1989", partido:"MNR", descripcion:"Líder de la Revolución Nacional: voto universal, nacionalización de las minas y reforma agraria; en los 80 aplicó la Nueva Política Económica.", logros:["Voto universal","Reforma agraria","Nacionalización de minas","Estabilización 1985"] },
+      { nombre:"Hernán Siles Zuazo", periodo:"1956 – 1960, 1982 – 1985", partido:"MNR / UDP", descripcion:"Impulsó desarrollo en los 50; en los 80 restauró la democracia pero enfrentó hiperinflación.", logros:["Obras públicas","Retorno a la democracia"] },
+      { nombre:"René Barrientos", periodo:"1964 – 1969", partido:"Militar / DC", descripcion:"Gobierno militar-populista; murió en accidente aéreo.", logros:["Programas campesinos","Control político"] },
+      { nombre:"Luis Adolfo Siles Salinas", periodo:"1969", partido:"PRS", descripcion:"Asumió por sucesión; depuesto por golpe meses después.", logros:["Transición constitucional"] },
+      { nombre:"Alfredo Ovando Candia", periodo:"1965–1966 (co-gobierno), 1969 – 1970", partido:"Militar", descripcion:"Nacionalista; nacionalizó Gulf Oil; antecedente al gobierno de Torres.", logros:["Nacionalizaciones","Reformas estatales"] },
+      { nombre:"Juan José Torres", periodo:"1970 – 1971", partido:"Militar", descripcion:"Gobierno de izquierda nacionalista; convocó Asamblea del Pueblo; derrocado por Banzer.", logros:["Asamblea del Pueblo","Políticas sociales"] },
+      { nombre:"Hugo Banzer Suárez", periodo:"1971 – 1978; 1997 – 2001", partido:"Militar / ADN", descripcion:"Dictadura en los 70 con crecimiento económico y represión; en democracia volvió en 1997 con agenda de modernización.", logros:["Crecimiento en los 70","Reformas en los 90"] },
+      { nombre:"Juan Pereda Asbún", periodo:"1978", partido:"Militar", descripcion:"Gobierno de facto muy breve tras anularse elecciones.", logros:["Administración interina"] },
+      { nombre:"David Padilla", periodo:"1978 – 1979", partido:"Militar", descripcion:"Transición a la democracia; convocó elecciones de 1979.", logros:["Retorno gradual a la democracia"] },
+      { nombre:"Wálter Gueiler", periodo:"1979 – 1980 (interino)", partido:"Independiente / Congreso", descripcion:"Presidente interino elegido por el Congreso; golpeado por García Meza.", logros:["Proceso electoral 1980"] },
+      { nombre:"Luis García Meza", periodo:"1980 – 1981", partido:"Militar", descripcion:"Dictadura caracterizada por violaciones a DD. HH.; derrocado.", logros:["Ninguno destacado; periodo represivo"] },
+      { nombre:"Celso Torrelio", periodo:"1981 – 1982", partido:"Militar", descripcion:"Intento de apertura; cedió a una junta militar.", logros:["Transición interna"] },
+      { nombre:"Guido Vildoso", periodo:"1982", partido:"Militar", descripcion:"Restituyó el orden constitucional y entregó el poder a la UDP.", logros:["Restablecimiento constitucional"] },
+      { nombre:"Jaime Paz Zamora", periodo:"1989 – 1993", partido:"MIR", descripcion:"Pactos de gobernabilidad; estabilización democrática y apertura económica.", logros:["Concertación política","Reformas económicas"] },
+      { nombre:"Gonzalo Sánchez de Lozada", periodo:"1993 – 1997; 2002 – 2003", partido:"MNR", descripcion:"Impulsó capitalización y reformas; su segundo mandato terminó con la ‘Guerra del Gas’ y su salida del país.", logros:["Capitalización de empresas","Reformas estructurales"] },
+      { nombre:"Jorge Quiroga", periodo:"2001 – 2002", partido:"ADN", descripcion:"Continuó reformas de fin de siglo; agenda de modernización del Estado.", logros:["Continuidad de reformas"] },
+      { nombre:"Carlos Mesa", periodo:"2003 – 2005", partido:"MNR/Independiente", descripcion:"Lideró transición en medio de conflictos por hidrocarburos; renunció ante presión social.", logros:["Referendo de hidrocarburos","Transparencia mediática"] },
+      { nombre:"Eduardo Rodríguez Veltzé", periodo:"2005 (interino)", partido:"Independiente", descripcion:"Presidente de la Corte designado para convocar elecciones anticipadas.", logros:["Transición ordenada 2005"] },
+      { nombre:"Evo Morales", periodo:"2006 – 2019", partido:"MAS-IPSP", descripcion:"Primer presidente indígena; refundó el Estado como Plurinacional, nacionalizó sectores estratégicos y redujo la pobreza; polémicas por reelección.", logros:["Nueva Constitución 2009","Reducción de pobreza","Nacionalizaciones"] },
+      { nombre:"Jeanine Áñez", periodo:"2019 – 2020 (interina)", partido:"Demócratas", descripcion:"Asumió tras la renuncia de Morales; administración interina en medio de alta polarización.", logros:["Convocatoria a elecciones 2020"] },
+      { nombre:"Luis Arce Catacora", periodo:"2020 – actual", partido:"MAS-IPSP", descripcion:"Exministro de Economía; impulsó recuperación pospandemia, bonos sociales y reactivación del mercado interno.", logros:["Reactivación económica","Políticas sociales"] }
+    ];
+
+    // Unimos datasets
+    const presidentes = [...base_1825_1920, ...extra_1920_2025];
+
+    // Estado UI
+    let filtroTexto = "";
+    let orden = "cronologico"; // o 'alfabetico'
+
+    function crearCard(p) {
+      const card = document.createElement("article");
+      card.className = "card bg-white p-4 rounded-xl shadow-md w-full md:w-1/2 lg:w-1/3";
+      card.innerHTML = `
+        <div class="w-full h-48 mb-3 overflow-hidden rounded-md bg-gray-100">
+          <img src="${p.imagen || 'https://via.placeholder.com/400x240?text=Sin+Imagen'}" alt="${p.nombre}" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/400x240?text=Sin+Imagen'" />
+        </div>
+        <h3 class="text-xl font-bold">${p.nombre}</h3>
+        <p class="text-sm text-gray-600 mb-1"><strong>Mandato:</strong> ${p.periodo || "N/D"}</p>
+        <p class="text-sm text-gray-600"><strong>Partido:</strong> ${p.partido || "N/A"}</p>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-green-700 hover:underline">Ver biografía y logros</summary>
+          <div class="mt-2 text-gray-700">
+            ${p.nombreCompleto ? `<p><strong>Nombre completo:</strong> ${p.nombreCompleto}</p>` : ''}
+            ${(p.nacimiento || p.fallecimiento) ? `<p><strong>Nacimiento – Fallecimiento:</strong> ${p.nacimiento || 'N/D'} – ${p.fallecimiento || 'N/D'}</p>` : ''}
+            ${p.descripcion ? `<p class="mt-2">${p.descripcion}</p>` : ''}
+            ${Array.isArray(p.logros) && p.logros.length ? `<p class="mt-2 font-semibold">Logros destacados:</p><ul class="list-disc list-inside">${p.logros.map(l=>`<li>${l}</li>`).join('')}</ul>` : ''}
+          </div>
+        </details>
+      `;
+      return card;
+    }
+
+    function render() {
+      const wrap = document.getElementById('listaPresidentes');
+      wrap.innerHTML = '';
+      let data = presidentes.filter(p => p.nombre.toLowerCase().includes(filtroTexto.toLowerCase()));
+      if (orden === 'alfabetico') data = data.sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+      // cronológico: mantenemos el orden original del arreglo
+      data.forEach(p => wrap.appendChild(crearCard(p)));
+      document.getElementById('contador').textContent = `${data.length} / ${presidentes.length}`;
+    }
+
+    function onBuscar(e){ filtroTexto = e.value; render(); }
+    function onOrden(val){ orden = val; render(); }
+
+    window.addEventListener('DOMContentLoaded', render);
+  </script>
+</head>
+<body class="bg-gray-50 font-sans">
+  <!-- Encabezado tricolor -->
+  <header class="bandera text-white">
+    <div class="bg-black bg-opacity-25">
+      <div class="max-w-7xl mx-auto px-4 py-8 text-center">
+        <h1 class="text-3xl md:text-4xl font-extrabold drop-shadow">Presidentes de Bolivia</h1>
+        <p class="mt-2 text-sm md:text-base">Desde 1825 hasta la actualidad • Lista interactiva con búsqueda, ordenamiento y fichas detalladas.</p>
+      </div>
+    </div>
+    <div class="linea-bandera"></div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <!-- Controles -->
+    <section class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between mb-6">
+      <div class="flex-1">
+        <label for="buscador" class="sr-only">Buscar presidente</label>
+        <input id="buscador" type="text" placeholder="Buscar por nombre…" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600" oninput="onBuscar(this)" />
+      </div>
+      <div class="flex items-center gap-2">
+        <label class="text-sm text-gray-700">Orden:</label>
+        <select class="p-2 border border-gray-300 rounded-lg" onchange="onOrden(this.value)">
+          <option value="cronologico">Cronológico</option>
+          <option value="alfabetico">Alfabético (A–Z)</option>
+        </select>
+      </div>
+      <div class="text-sm text-gray-600">Mostrando <span id="contador">0/0</span></div>
+    </section>
+
+    <!-- Listado -->
+    <section id="listaPresidentes" class="flex flex-wrap gap-4 justify-center"></section>
+  </main>
+
+  <footer class="mt-8 py-6 text-center text-xs text-gray-500">
+    diegoguapo3002@gmail.com.
+  </footer>
+</body>
+</html>
